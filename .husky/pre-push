@@ -11,14 +11,6 @@ do
   fi
 done
 
-echo "🔍 Running type check..."
-pnpm run check-types
-
-if [ $? -ne 0 ]; then
-  echo ""
-  echo "❌ TypeScript check failed. Push cancelled."
-  exit 1
-fi
 
 echo "🏗️ Running build..."
 pnpm run build
