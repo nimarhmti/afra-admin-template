@@ -8,5 +8,69 @@
     "tdClassName:\\s*'([^']*)'",
     "thClassName:\\s*\"([^\"]*)\"",
     "thClassName:\\s*'([^']*)'"
-  ]
+  ],
+  "workbench.colorCustomizations": {
+    "titleBar.activeBackground": "#0B1A3A",
+    "titleBar.activeForeground": "#E8F0FF",
+    "titleBar.inactiveBackground": "#061025",
+    "titleBar.inactiveForeground": "#8BA3C7",
+
+    "statusBar.background": "#1C39BB",
+    "statusBar.foreground": "#FFFFFF",
+    "statusBar.noFolderBackground": "#0B1A3A",
+    "statusBar.noFolderForeground": "#E8F0FF",
+    "statusBarItem.hoverBackground": "#152F9A",
+
+    "activityBar.background": "#061025",
+    "activityBar.foreground": "#5B8DEF",
+    "activityBar.inactiveForeground": "#6B83A8",
+    "activityBar.activeBorder": "#3B6FE0",
+
+    "sideBar.background": "#0A162E",
+    "sideBar.foreground": "#D6E4FF",
+    "sideBar.border": "#1A2F55",
+
+    "editorGroupHeader.tabsBackground": "#0A162E",
+    "editorGroupHeader.tabsBorder": "#1A2F55",
+
+    "tab.activeBackground": "#132447",
+    "tab.activeForeground": "#FFFFFF",
+    "tab.activeBorderTop": "#3B6FE0",
+    "tab.inactiveBackground": "#0A162E",
+    "tab.inactiveForeground": "#8BA3C7",
+    "tab.hoverBackground": "#0F1E3A",
+    "tab.border": "#1A2F55",
+
+    "panel.background": "#050E1C",
+    "panel.border": "#1A2F55",
+    "panelTitle.activeForeground": "#5B8DEF",
+    "panelTitle.activeBorder": "#1C39BB",
+
+    "terminal.background": "#050E1C",
+    "terminal.foreground": "#D6E4FF",
+    "terminalCursor.foreground": "#5B8DEF",
+    "terminal.selectionBackground": "#1A2F55",
+
+    "input.background": "#0F1E3A",
+    "input.foreground": "#D6E4FF",
+    "input.border": "#2A4570",
+    "input.placeholderForeground": "#6B83A8",
+    "focusBorder": "#3B6FE0",
+
+    "dropdown.background": "#0F1E3A",
+    "dropdown.foreground": "#D6E4FF",
+    "dropdown.border": "#2A4570",
+
+    "button.background": "#1C39BB",
+    "button.foreground": "#FFFFFF",
+    "button.hoverBackground": "#152F9A",
+
+    "badge.background": "#1C39BB",
+    "badge.foreground": "#FFFFFF",
+
+    "list.activeSelectionBackground": "#1A2F55",
+    "list.activeSelectionForeground": "#FFFFFF",
+    "list.hoverBackground": "#0F1E3A",
+    "list.highlightForeground": "#5B8DEF"
+  }
 }
