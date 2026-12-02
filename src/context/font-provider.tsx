@@ -1,6 +1,7 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { fonts } from '@/config/fonts'
-import { getCookie, setCookie, removeCookie } from '@/lib/cookies'
+// import { getCookie, setCookie, removeCookie } from '@/lib/cookies'
+import { setCookie, removeCookie } from '@/lib/cookies'
 
 type Font = (typeof fonts)[number]
 
@@ -16,10 +17,11 @@ type FontContextType = {
 const FontContext = createContext<FontContextType | null>(null)
 
 export function FontProvider({ children }: { children: React.ReactNode }) {
-  const [font, _setFont] = useState<Font>(() => {
-    const savedFont = getCookie(FONT_COOKIE_NAME)
-    return fonts.includes(savedFont as Font) ? (savedFont as Font) : fonts[0]
-  })
+  // const [font, _setFont] = useState<Font>(() => {
+  //   const savedFont = getCookie(FONT_COOKIE_NAME)
+  //   return fonts.includes(savedFont as Font) ? (savedFont as Font) : fonts[0]
+  // })
+  const [font, _setFont] = useState<Font>('vazirmatn')
 
   useEffect(() => {
     const applyFont = (font: string) => {

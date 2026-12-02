@@ -1,4 +1,4 @@
-import { Locale } from './locals'
+import type { Locale } from './locals'
 
 type LocalizedMessage = Record<Locale, string>
 export const HTTP_ERROR_MESSAGES: Record<number, LocalizedMessage> = {

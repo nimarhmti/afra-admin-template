@@ -1,4 +1,4 @@
-import { CookieKeyType } from '@/constants'
+import type { CookieKeyType } from '@/constants'
 import Cookies from 'js-cookie'
 
 export function setCookie<T = string>(

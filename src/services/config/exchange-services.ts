@@ -1,10 +1,10 @@
 import axios, {
-  AxiosError,
-  AxiosInstance,
-  InternalAxiosRequestConfig,
+  type AxiosError,
+  type AxiosInstance,
+  type InternalAxiosRequestConfig,
 } from 'axios'
-import { COOKIE_KEYS, ENV, Locale } from '@/constants'
-import { ApiError, ApiException, ApiResponse } from '@/types'
+import { COOKIE_KEYS, ENV, type Locale } from '@/constants'
+import { ApiException, type ApiError, type ApiResponse } from '@/types'
 import { getCookie } from '@/lib/cookieUtility'
 import { getHttpErrorMessage } from '@/lib/errorGetter'
 import { getMessageByCode } from '../api/message'

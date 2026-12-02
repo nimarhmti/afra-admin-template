@@ -4,7 +4,7 @@
 // import { refreshToken } from '../api/refreshToken/refreshToken.client.api'
 import { redirect } from '@tanstack/react-router'
 import { COOKIE_KEYS } from '@/constants'
-import { ApiError, ApiException } from '@/types'
+import { type ApiError, ApiException } from '@/types'
 import { clearAllCookies, getCookie, setCookie } from '@/lib/cookieUtility'
 import { refreshTokenAPi } from '../api/refresh-token'
 
@@ -47,7 +47,7 @@ export const refreshAccessToken = async (
       setCookie(COOKIE_KEYS.refreshToken, tokens.refreshToken)
 
       return tokens.accessToken
-    } catch (cause) {
+    } catch {
       clearAllCookies()
 
       throw redirect({

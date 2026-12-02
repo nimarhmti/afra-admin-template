@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { ENV } from '@/constants'
-import { ApiResponse } from '@/types'
-import { AuthTokens } from './refresh-token.types'
+import type { ApiResponse } from '@/types'
+import type { AuthTokens } from './refresh-token.types'
 
 export const refreshTokenAPi = async (
   token: string

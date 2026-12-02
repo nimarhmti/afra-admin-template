@@ -1,6 +1,6 @@
 import { ClientApiEXchangeServices } from '@/services/config/exchange-services'
-import { ApiResponse } from '@/types'
-import { MessageItem } from './message.types'
+import type { ApiResponse } from '@/types'
+import type { MessageItem } from './message.types'
 
 export const getMessageByCode = async (
   code: number

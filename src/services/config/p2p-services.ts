@@ -1,6 +1,13 @@
-import axios, { AxiosInstance, InternalAxiosRequestConfig } from 'axios'
-import { ENV, Locale } from '@/constants'
-import { ErrorResponse, P2PApiException, SuccessResponse } from '@/types'
+import axios, {
+  type AxiosInstance,
+  type InternalAxiosRequestConfig,
+} from 'axios'
+import { ENV, type Locale } from '@/constants'
+import {
+  type ErrorResponse,
+  P2PApiException,
+  type SuccessResponse,
+} from '@/types'
 import { getHttpErrorMessage } from '@/lib/errorGetter'
 import { getMessageByCode } from '../api/message'
 import { refreshAccessToken } from '../utils/refreshTokenManager'
@@ -41,7 +48,9 @@ const createP2PException = async (
         message =
           data?.language?.[getClientLocale()] ?? data?.title ?? error.message
       }
-    } catch {}
+    } catch {
+      throw new Error('problem')
+    }
   }
 
   return new P2PApiException({

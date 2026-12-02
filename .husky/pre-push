@@ -1,0 +1,32 @@
+
+
+while read local_ref local_sha remote_ref remote_sha
+do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo ""
+    echo "❌ Direct pushes to main are not allowed."
+    echo "Please create a branch and open a Merge Request."
+    echo ""
+    exit 1
+  fi
+done
+
+echo "🔍 Running type check..."
+pnpm run check-types
+
+if [ $? -ne 0 ]; then
+  echo ""
+  echo "❌ TypeScript check failed. Push cancelled."
+  exit 1
+fi
+
+echo "🏗️ Running build..."
+pnpm run build
+
+if [ $? -ne 0 ]; then
+  echo ""
+  echo "❌ Build failed. Push cancelled."
+  exit 1
+fi
+
+echo "✅ Checks passed. Pushing..."g

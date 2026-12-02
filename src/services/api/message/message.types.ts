@@ -1,4 +1,4 @@
-import { Locale } from '@/constants'
+import type { Locale } from '@/constants'
 
 export type MessageItem = {
   code: number

@@ -1,6 +1,6 @@
-import { Locale } from '@/constants'
+import type { Locale } from '@/constants'
 import { HTTP_ERROR_MESSAGES } from '../constants/errorMessages'
-import { ApiError, ApiException } from '../types'
+import { ApiException, type ApiError } from '../types'
 
 // in your shared/utils or shared/helpers
 export const getApiError = (error: unknown): ApiError | null => {
