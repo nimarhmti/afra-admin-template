@@ -1,15 +1,21 @@
-import axios, {
-  type AxiosError,
-  type AxiosInstance,
-  type InternalAxiosRequestConfig,
-} from 'axios'
-import { COOKIE_KEYS, ENV, type Locale } from '@/constants'
-import { ApiException, type ApiError, type ApiResponse } from '@/types'
-import { getCookie } from '@/lib/cookieUtility'
-import { getHttpErrorMessage } from '@/lib/errorGetter'
-import { getMessageByCode } from '../api/message'
-import { refreshAccessToken } from '../utils/refreshTokenManager'
-import { getValidAccessToken } from '../utils/tokenValidation'
+import axios, { type AxiosError, type AxiosInstance, type InternalAxiosRequestConfig } from 'axios';
+import { COOKIE_KEYS, ENV, type Locale } from '@/constants';
+import { ApiException, type ApiError, type ApiResponse } from '@/types';
+import { getCookie } from '@/lib/cookieUtility';
+import { getHttpErrorMessage } from '@/lib/errorGetter';
+import { getMessageByCode } from '../api/message';
+import { refreshAccessToken } from '../utils/refreshTokenManager';
+import { getValidAccessToken } from '../utils/tokenValidation';
+
+
+
+
+
+
+
+
+
+
 
 type RetryRequestConfig = InternalAxiosRequestConfig & {
   _retry?: boolean
@@ -21,7 +27,9 @@ export const ClientApiEXchangeServices: AxiosInstance = axios.create({
 
 ClientApiEXchangeServices.interceptors.request.use(
   async (config: RetryRequestConfig) => {
-    if (config._retry) return config
+    if (config.skipAuth || config._retry) {
+      return config
+    }
 
     const token = await getValidAccessToken()
 
@@ -32,7 +40,6 @@ ClientApiEXchangeServices.interceptors.request.use(
     return config
   }
 )
-
 ClientApiEXchangeServices.interceptors.response.use(
   async (response) => {
     const data = response.data as ApiResponse<unknown>
@@ -67,7 +74,12 @@ ClientApiEXchangeServices.interceptors.response.use(
     // 401 — refresh token fallback
     // ----------------------------------------
 
-    if (status === 401 && originalRequest && !originalRequest._retry) {
+    if (
+      status === 401 &&
+      originalRequest &&
+      !originalRequest._retry &&
+      !originalRequest.skipAuth
+    ) {
       originalRequest._retry = true
 
       const authorization = originalRequest.headers.get('Authorization')
