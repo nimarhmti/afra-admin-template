@@ -5,7 +5,6 @@ import { zodResolver } from '@hookform/resolvers/zod'
 import { Link, useNavigate } from '@tanstack/react-router'
 import { Loader2, LogIn } from 'lucide-react'
 import { toast } from 'sonner'
-import { IconFacebook, IconGithub } from '@/assets/brand-icons'
 import { useAuthStore } from '@/stores/auth-store'
 import { sleep, cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -22,12 +21,15 @@ import { PasswordInput } from '@/components/password-input'
 
 const formSchema = z.object({
   email: z.email({
-    error: (iss) => (iss.input === '' ? 'Please enter your email.' : undefined),
+    error: (iss) =>
+      iss.input === ''
+        ? 'لطفاً ایمیل خود را وارد کنید.'
+        : 'لطفاً یک ایمیل معتبر وارد کنید.',
   }),
   password: z
     .string()
-    .min(1, 'Please enter your password.')
-    .min(7, 'Password must be at least 7 characters long.'),
+    .min(1, 'لطفاً رمز عبور خود را وارد کنید.')
+    .min(7, 'رمز عبور باید حداقل ۷ کاراکتر باشد.'),
 })
 
 interface UserAuthFormProps extends React.HTMLAttributes<HTMLFormElement> {
@@ -55,29 +57,33 @@ export function UserAuthForm({
     setIsLoading(true)
 
     toast.promise(sleep(2000), {
-      loading: 'Signing in...',
+      loading: 'در حال ورود به حساب کاربری...',
       success: () => {
         setIsLoading(false)
 
-        // Mock successful authentication with expiry computed at success time
+        // احراز هویت آزمایشی
         const mockUser = {
           accountNo: 'ACC001',
           email: data.email,
           role: ['user'],
-          exp: Date.now() + 24 * 60 * 60 * 1000, // 24 hours from now
+          exp: Date.now() + 24 * 60 * 60 * 1000,
         }
 
-        // Set user and access token
+        // ذخیره اطلاعات کاربر و توکن
         auth.setUser(mockUser)
         auth.setAccessToken('mock-access-token')
 
-        // Redirect to the stored location or default to dashboard
+        // انتقال به مسیر قبلی یا داشبورد
         const targetPath = redirectTo || '/'
-        navigate({ to: targetPath, replace: true })
 
-        return `Welcome back, ${data.email}!`
+        void navigate({
+          to: targetPath,
+          replace: true,
+        })
+
+        return 'با موفقیت وارد حساب کاربری شدید.'
       },
-      error: 'Error',
+      error: 'خطایی هنگام ورود رخ داد. لطفاً دوباره تلاش کنید.',
     })
   }
 
@@ -86,6 +92,7 @@ export function UserAuthForm({
       <form
         onSubmit={form.handleSubmit(onSubmit)}
         className={cn('grid gap-3', className)}
+        dir='rtl'
         {...props}
       >
         <FormField
@@ -93,57 +100,50 @@ export function UserAuthForm({
           name='email'
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
+              <FormLabel>ایمیل</FormLabel>
               <FormControl>
-                <Input placeholder='name@example.com' {...field} />
+                <Input
+                  type='email'
+                  placeholder='name@example.com'
+                  dir='ltr'
+                  className='text-left'
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>
           )}
         />
+
         <FormField
           control={form.control}
           name='password'
           render={({ field }) => (
             <FormItem className='relative'>
-              <FormLabel>Password</FormLabel>
+              <FormLabel>رمز عبور</FormLabel>
               <FormControl>
-                <PasswordInput placeholder='********' {...field} />
+                <PasswordInput
+                  placeholder='رمز عبور خود را وارد کنید'
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
+
               <Link
                 to='/forgot-password'
                 className='absolute inset-e-0 -top-0.5 text-sm font-medium text-muted-foreground hover:opacity-75'
               >
-                Forgot password?
+                رمز عبور خود را فراموش کرده‌اید؟
               </Link>
             </FormItem>
           )}
         />
-        <Button className='mt-2' disabled={isLoading}>
+
+        <Button type='submit' className='mt-2' disabled={isLoading}>
           {isLoading ? <Loader2 className='animate-spin' /> : <LogIn />}
-          Sign in
+
+          {isLoading ? 'در حال ورود...' : 'ورود به حساب کاربری'}
         </Button>
-
-        <div className='relative my-2'>
-          <div className='absolute inset-0 flex items-center'>
-            <span className='w-full border-t' />
-          </div>
-          <div className='relative flex justify-center text-xs uppercase'>
-            <span className='bg-background px-2 text-muted-foreground'>
-              Or continue with
-            </span>
-          </div>
-        </div>
-
-        <div className='grid grid-cols-2 gap-2'>
-          <Button variant='outline' type='button' disabled={isLoading}>
-            <IconGithub className='h-4 w-4' /> GitHub
-          </Button>
-          <Button variant='outline' type='button' disabled={isLoading}>
-            <IconFacebook className='h-4 w-4' /> Facebook
-          </Button>
-        </div>
       </form>
     </Form>
   )

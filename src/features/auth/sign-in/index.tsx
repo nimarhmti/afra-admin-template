@@ -17,39 +17,44 @@ export function SignIn() {
     <AuthLayout>
       <Card className='max-w-sm gap-4'>
         <CardHeader>
-          <CardTitle className='text-lg tracking-tight'>Sign in</CardTitle>
+          <CardTitle className='text-lg tracking-tight'>
+            ورود به حساب کاربری
+          </CardTitle>
+
           <CardDescription>
-            Enter your email and password below to log into{' '}
-            <br className='max-sm:hidden' /> your account. Don't have an
-            account?{' '}
+            برای ورود به حساب کاربری خود، ایمیل و رمز عبورتان را وارد کنید.
+            <br className='max-sm:hidden' />
+            حساب کاربری ندارید؟{' '}
             <Link
               to='/sign-up'
               className='text-nowrap underline underline-offset-4 hover:text-primary'
             >
-              Sign Up
+              ثبت‌نام کنید
             </Link>
           </CardDescription>
         </CardHeader>
+
         <CardContent>
           <UserAuthForm redirectTo={redirect} />
         </CardContent>
+
         <CardFooter>
           <p className='px-8 text-center text-sm text-muted-foreground'>
-            By clicking sign in, you agree to our{' '}
+            با کلیک روی دکمه ورود، با{' '}
             <a
               href='/terms'
               className='underline underline-offset-4 hover:text-primary'
             >
-              Terms of Service
+              قوانین و شرایط استفاده
             </a>{' '}
-            and{' '}
+            و{' '}
             <a
               href='/privacy'
               className='underline underline-offset-4 hover:text-primary'
             >
-              Privacy Policy
-            </a>
-            .
+              سیاست حفظ حریم خصوصی
+            </a>{' '}
+            موافقت می‌کنید.
           </p>
         </CardFooter>
       </Card>
