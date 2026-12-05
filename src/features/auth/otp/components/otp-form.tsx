@@ -18,7 +18,7 @@ import {
   InputOTP,
   InputOTPGroup,
   InputOTPSlot,
-  InputOTPSeparator,
+  // InputOTPSeparator,
 } from '@/components/ui/input-otp'
 
 const formSchema = z.object({
@@ -63,27 +63,20 @@ export function OtpForm({ className, ...props }: OtpFormProps) {
           control={form.control}
           name='otp'
           render={({ field }) => (
-            <FormItem>
+            <FormItem className=''>
               <FormLabel className='sr-only'>One-Time Password</FormLabel>
               <FormControl>
                 <InputOTP
-                  maxLength={6}
+                  maxLength={5}
                   {...field}
                   containerClassName='justify-between sm:[&>[data-slot="input-otp-group"]>div]:w-12'
                 >
-                  <InputOTPGroup>
+                  <InputOTPGroup className='mx-auto' dir='ltr'>
                     <InputOTPSlot index={0} />
                     <InputOTPSlot index={1} />
-                  </InputOTPGroup>
-                  <InputOTPSeparator />
-                  <InputOTPGroup>
                     <InputOTPSlot index={2} />
                     <InputOTPSlot index={3} />
-                  </InputOTPGroup>
-                  <InputOTPSeparator />
-                  <InputOTPGroup>
                     <InputOTPSlot index={4} />
-                    <InputOTPSlot index={5} />
                   </InputOTPGroup>
                 </InputOTP>
               </FormControl>
@@ -91,7 +84,7 @@ export function OtpForm({ className, ...props }: OtpFormProps) {
             </FormItem>
           )}
         />
-        <Button className='mt-2' disabled={otp.length < 6 || isLoading}>
+        <Button className='mt-2' disabled={otp.length !== 5 || isLoading}>
           Verify
         </Button>
       </form>

@@ -20,7 +20,7 @@ import {
 } from '@/components/ui/form'
 import { Input } from '@/components/ui/input'
 import { PasswordInput } from '@/components/password-input'
-import { useSignIn } from '../../services/authServices.api'
+import { useSignIn } from '../../services/authServices.query'
 import type { LoginBody } from '../../services/authServices.types'
 import {
   signUpFormSchema,
