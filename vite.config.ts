@@ -8,6 +8,10 @@ import { playwright } from '@vitest/browser-playwright'
 
 // https://vite.dev/config/
 export default defineConfig({
+  server: {
+    port: 3000,
+    // strictPort: true,
+  },
   plugins: [
     tanstackRouter({
       target: 'react',

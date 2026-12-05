@@ -1,7 +1,6 @@
 import z from 'zod'
 import { phoneRegex } from '@/regex'
 import { passwordSchema } from '@/schemas'
-import type { ApiResponse } from '@/types'
 
 export const signinBodySchema = z.union([
   z.strictObject({
@@ -30,4 +29,4 @@ export const signInResultSchema = z.union([
 export type LoginInput = z.input<typeof signinBodySchema>
 export type LoginBody = z.output<typeof signinBodySchema>
 export type signInResults = z.infer<typeof signInResultSchema>
-export type signInResponseType = ApiResponse<signInResults>
+export type signInResponseType = signInResults
